@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi vuoi sposare?</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #ffeef3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+}
+
+.gif {
+  width: 90%;
+  max-width: 420px;
+  border-radius: 20px;
+}
+
+h1 {
+  font-size: 42px;
+  color: #ff3b8d;
+  margin: 25px 0;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 20px;
+  position: relative;
+}
+
+button {
+  font-size: 30px;
+  padding: 20px 45px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4fa3;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: relative;
+}
+
+#love {
+  display: none;
+  font-size: 60px;
+  color: #ff2f7f;
+  margin-top: 40px;
+}
+.heart {
+  position: fixed;
+  top: -40px;
+  color: red;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <!-- 🔽 METTI QUI IL LINK DELLA GIF 🔽 -->
+ <img src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyYXVpbjdid2I1aGpoZTV6Nm0xc2RtcWJmMTV1dmc2ZGJuY2I3cWFpbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/U243WEsAbhP4vxJUds/giphy.gif" class="gif" alt="gif amore">"
+
+  <h1>Mi vuoi sposare? ❤️‍🩹</h1>
+
+  <div class="buttons">
+    <button id="yes">SÌ 😍</button>
+    <button id="no">NO 🙈</button>
+  </div>
+</div>
+
+<div id="love">Ti amo ❤️‍🩹</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const main = document.getElementById("main");
+const love = document.getElementById("love");
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+yesBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  love.style.display = "block";
+  startHearts();
+});
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️‍🩹";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 30) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
